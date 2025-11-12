@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SUPER CAR CARE — Live</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Fonts (Google) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" class="logo" aria-hidden="true">
+          <path d="M12 2L2 7v7c0 5 4 9 10 9s10-4 10-9V7L12 2z" fill="currentColor"/>
+        </svg>
+        <div>
+          <div class="title">SUPER CAR CARE</div>
+          <div class="subtitle">Real-time camera detection (car) — boxes + confidence</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="startBtn" class="btn primary">Start</button>
+        <button id="stopBtn" class="btn" disabled>Stop</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="viewer">
+        <div class="video-wrap">
+          <video id="video" playsinline autoplay muted></video>
+          <canvas id="overlay"></canvas>
+          <div id="hint" class="hint">Click <strong>Start</strong> to allow camera</div>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <h2>Detections</h2>
+        <div id="detections" class="detections">
+          <div class="empty">No detections yet</div>
+        </div>
+        <div class="footer-note">Model: <strong>coco-ssd</strong> (runs in your browser)</div>
+      </aside>
+    </section>
+
+    <footer class="footer">
+      <small>Made with ♥ — runs fully in-browser. Your video never leaves your device.</small>
+    </footer>
+  </main>
+
+  <!-- TensorFlow.js and coco-ssd -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.21.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.2/dist/coco-ssd.min.js"></script>
+
+  <script src="script.js"></script>
+</body>
+</html>
